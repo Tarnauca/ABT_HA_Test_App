@@ -18,7 +18,7 @@ restore the initial template pin from the new repository root:
 
 ```sh
 git submodule add git@github.com:Tarnauca/ABT_HA_mDX.git platform/abt
-git -C platform/abt checkout --detach b11e508384a36a13bf37cc1498188057e183740c
+git -C platform/abt checkout --detach 7f6e75adf5615b6782796f5063135a9295d688f6
 git submodule update --init --recursive
 git add .gitmodules platform/abt
 git commit -m "build: restore template SDK pin"
@@ -29,6 +29,13 @@ Reopen in Container**. The [container](.devcontainer/devcontainer.json)
 builds from the pinned SDK recipe. The first build needs network access.
 For USB see the [SDK guide](platform/abt/.devcontainer/README.md#usb-and-builds).
 No host devices are passed through by default.
+
+## Deployment settings
+
+SDK `v0.2.0` reads public defaults from [deployment.ini](deployment.ini).
+Before deployment, override both passwords in the ignored `deployment.local.ini`
+beside it. Never commit private values. Use USB when changing credentials.
+See [deployment settings](platform/abt/docs/dev-environment.md#deployment-settings).
 
 ## Develop
 
